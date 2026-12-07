@@ -70,14 +70,15 @@ def load_examples(path: Path = config.XLAM_FILE) -> list[Example]:
 
 
 def make_subset(examples: list[Example], n: int = config.SUBSET_SIZE,
-                seed: int = config.SEED, min_pool: int = 0) -> list[Example]:
+                seed: int = config.SEED,
+                min_pool: int = config.MIN_POOL) -> list[Example]:
     """Deterministic subset, stratified by how many tools the query finally used.
 
     Buckets: 1 used tool, 2, 3+. Same seed gives the same subset every run,
     so both filters and any later rerun work on identical queries.
 
-    min_pool: keep only rows whose candidate pool has at least this many
-    tools (e.g. 6 targets the hard tail: 6-8 candidates). 0 keeps all rows.
+    min_pool (default config.MIN_POOL = 8, hardcoded project-wide): keep only
+    rows whose candidate pool has this many tools. 0 keeps all rows.
     """
     if min_pool > 0:
         examples = [ex for ex in examples if len(ex.tools) >= min_pool]

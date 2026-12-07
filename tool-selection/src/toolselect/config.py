@@ -15,9 +15,17 @@ RESULTS_DIR = PROJECT_ROOT / "results"
 LAYA_HUB_ID = "convaiinnovations/laya"
 LAYA_LOCAL_DIRNAME = "laya"
 
+# clef-flash (Cloudflare 9B, GGUF) served by llama-server.
+# Start it with: scripts/start_clef_server.sh
+CLEF_URL = os.environ.get(
+    "CLEF_URL", "http://localhost:8080/v1/systemone")
+
 # Eval defaults.
 SUBSET_SIZE = 500
 SEED = 42
+# Hardcoded pool filter: keep only rows whose candidate pool has exactly
+# this many tools (dataset max is 8; smaller pools are excluded everywhere).
+MIN_POOL = 8
 
 
 def load_env() -> None:

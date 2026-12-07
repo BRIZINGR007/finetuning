@@ -6,14 +6,17 @@ choice, no cloud round-trip for routing.
 
 ## The experiment
 
-One seeded subset (default 500 queries, stratified). Two filters run on the
-same queries and save their full ranked candidate list to `results/`.
+Rows are hardcoded project-wide: only queries whose candidate pool has
+exactly **8 tools** (the dataset maximum — 1,132 such rows; smaller pools are
+excluded everywhere, including the comparison). One seeded subset (default
+500 queries, stratified). Two (or three) filters run on the same queries and
+save their full ranked candidate list to `results/`.
 `compare.py` then derives k per query from the ground truth — the number of
 tools finally selected in the dataset (`answers`) — and checks whether the
 filter's top-k is exactly the right set (exact set match):
 
 ```
-subset (n=500, seed=42)
+subset (n=500, seed=42, 8-tool rows only)
    ├── bm25.py  -> results/bm25_kept.json   (BM25 ranking)
    ├── laya.py  -> results/laya_kept.json   (decision model ranking + raw scores)
    └── compare.py -> dynamic-k exact match per filter, head-to-head
@@ -91,6 +94,9 @@ tuned without re-running the model.
 - `scripts/compare.py` — join on id, dynamic-k exact match, head-to-head
 
 ## Known gaps / next steps
+
+- survey of how practitioners use decision-model question types for tool
+  filtering: `docs/README-survey.md`
 
 - pools are small here (max 8 candidates); the interesting version of the
   problem is real MCP tool sets (stage 2: MCPAgentBench, 141 servers)

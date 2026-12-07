@@ -64,8 +64,9 @@ class LayaScorer:
         """One record for one query: full ranking + raw probabilities kept."""
         agent: Agent = self._load()
         state = f"User request:\n{ex.query}"
+        questions = self._question(ex)
         try:
-            result = agent.predict(state, self._question(ex))
+            result = agent.predict(state, questions)
             probs = _choice_probabilities(result["answers"]["tool"])
         except Exception as exc:  # never let one bad row kill the run
             print(f"  laya error on id={ex.id}: {exc}", flush=True)

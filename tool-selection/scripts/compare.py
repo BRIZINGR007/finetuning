@@ -104,16 +104,23 @@ def main() -> int:
                         default=config.RESULTS_DIR / "bm25_kept.json")
     parser.add_argument("--laya", type=Path,
                         default=config.RESULTS_DIR / "laya_kept.json")
+    parser.add_argument("--clef", type=Path,
+                        default=config.RESULTS_DIR / "clef_kept.json")
     args = parser.parse_args()
 
     print("Loading dataset (ground truth) ...")
-    by_id = {ex.id: ex for ex in load_examples()}
-    print(f"  {len(by_id):,} rows with answers")
+    # Hardcoded: only rows with config.MIN_POOL candidate tools are evaluated,
+    # everywhere (filters and comparison). Anything else in old result files
+    # is silently skipped here.
+    by_id = {ex.id: ex for ex in load_examples()
+             if len(ex.tools) == config.MIN_POOL}
+    print(f"  {len(by_id):,} rows with exactly {config.MIN_POOL} candidate tools")
 
     print("Loading ranking files ...")
     bm25_payload = load_picks(args.bm25)
     laya_payload = load_picks(args.laya)
-    payloads = [p for p in (bm25_payload, laya_payload) if p]
+    clef_payload = load_picks(args.clef)
+    payloads = [p for p in (bm25_payload, laya_payload, clef_payload) if p]
     if not payloads:
         print("nothing to compare — run scripts/run_bm25.py first")
         return 1

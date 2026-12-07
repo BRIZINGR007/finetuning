@@ -26,18 +26,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--n", type=int, default=config.SUBSET_SIZE)
     parser.add_argument("--seed", type=int, default=config.SEED)
-    parser.add_argument("--min-pool", type=int, default=0,
-                        help="only rows with >= N candidate tools (0 = all). "
-                             "Note: the dataset max is 8.")
     parser.add_argument("--model", type=str, default=None,
                         help="checkpoint path or Hub id (default: models/laya if "
                              "downloaded, else convaiinnovations/laya)")
     args = parser.parse_args()
 
     print("Loading dataset ...")
-    subset = make_subset(load_examples(), n=args.n, seed=args.seed,
-                         min_pool=args.min_pool)
-    print(f"  subset: {len(subset)} queries (seed={args.seed}, min_pool={args.min_pool})")
+    subset = make_subset(load_examples(), n=args.n, seed=args.seed)
+    print(f"  subset: {len(subset)} queries, 8-tool rows only (seed={args.seed})")
     print("Loading decision model (first run downloads ~808 MB if not in models/) ...")
 
     t0 = time.time()
