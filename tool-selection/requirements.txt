@@ -1,0 +1,5 @@
+# pip install -r requirements.txt
+huggingface_hub[hf_xet]>=0.34
+# upstream Laya runtime (v0.5: 73,728-token context via the default vegaml engine)
+laya>=0.5
+numpy>=1.26
